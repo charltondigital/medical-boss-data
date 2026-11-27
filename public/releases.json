@@ -6,7 +6,8 @@
       "label": "January–December 2025",
       "file": "2025-12.json",
       "start": "2025-01-01",
-      "end": "2025-12-31"
+      "end": "2025-12-31",
+      "affiliations": "affiliations-2025-12.json"
     }
   ]
 }
