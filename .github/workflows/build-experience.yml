@@ -1,0 +1,21 @@
+name: Build 2025 patient experience supplement
+on:
+  push:
+    paths:
+      - '.github/workflows/build-experience.yml'
+      - 'scripts/expand-2025-12.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/expand-2025-12.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/experience-2025-12.json
+          git diff --cached --quiet || git commit -m "Archive validated 2025 rating and correlation supplement"
+          git push
